@@ -1,0 +1,23 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Spark - Product Details{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'index' %}">Home</a> &gt; <span>Product</span>
+</div>
+
+<div id="product-detail-container" class="product-detail-container">
+    <div class="loading-spinner">Loading product details...</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Fetch specific product
+        const productId = {{ product_id }};
+        fetchProductDetail(productId);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Elevate Your Lifestyle.</h1>
+        <p class="hero-subtitle">Discover our curated collection of premium tech and accessories designed for the modern world.</p>
+        <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+    </div>
+</section>
+
+<section id="products" class="products-section">
+    <div class="section-header">
+        <h2>Trending Products</h2>
+        <div class="sort-filter">
+            <span class="badge">New Arrivals</span>
+            <span class="badge badge-outline">Best Sellers</span>
+        </div>
+    </div>
+    
+    <div id="product-grid" class="product-grid">
+        <!-- Products will be injected here by JS -->
+        <div class="loading-spinner">Loading products...</div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Fetch products on home page
+        fetchProducts();
+    });
+</script>
+{% endblock %}
